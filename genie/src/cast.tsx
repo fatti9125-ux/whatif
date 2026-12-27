@@ -5,9 +5,12 @@ import {Eye, useId} from './person';
 import A from './art.json';
 /** Cut-out rigs built from the approved character sheets. All coordinates are sheet units (one 1536-unit cell per character). */
 const M = A as any; const IK = '#170530', D = Math.PI / 180;
-export const Pic: React.FC<{n: string; o?: number}> = ({n, o}) => { const [h] = React.useState(() => delayRender('art ' + n)); const m = M[n]; return <image href={staticFile(`art/${n}.svg`)} x={m.x} y={m.y} width={m.w} height={m.h} opacity={o} preserveAspectRatio="none" onLoad={() => continueRender(h)} onError={() => { throw new Error('missing art ' + n); }} />; };
+/** remounted whenever the drawing changes, so a frame is never taken while the old drawing is still showing */
+export const Pic: React.FC<{n: string; o?: number}> = p => <Pic1 key={p.n} {...p} />;
+const Pic1: React.FC<{n: string; o?: number}> = ({n, o}) => { const [h] = React.useState(() => delayRender('art ' + n)); const m = M[n]; return <image href={staticFile(`art/${n}.svg`)} x={m.x} y={m.y} width={m.w} height={m.h} opacity={o} preserveAspectRatio="none" onLoad={() => continueRender(h)} onError={() => { throw new Error('missing art ' + n); }} />; };
 /** small, far-away copies: a bitmap is already sharper than the pixels it covers */
-const PicLo: React.FC<{n: string}> = ({n}) => { const [h] = React.useState(() => delayRender('lo ' + n)); const m = M[n]; return <image href={staticFile(`art/lo/${n}.png`)} x={m.x} y={m.y} width={m.w} height={m.h} preserveAspectRatio="none" onLoad={() => continueRender(h)} />; };
+const PicLo: React.FC<{n: string}> = p => <PicLo1 key={p.n} {...p} />;
+const PicLo1: React.FC<{n: string}> = ({n}) => { const [h] = React.useState(() => delayRender('lo ' + n)); const m = M[n]; return <image href={staticFile(`art/lo/${n}.png`)} x={m.x} y={m.y} width={m.w} height={m.h} preserveAspectRatio="none" onLoad={() => continueRender(h)} />; };
 /* ------------------------------------------------ arms */
 /** a1 upper-arm angle, a2 forearm angle, a3 hand angle (degrees, 0 = screen right, 90 = down). Bone lengths never change, so joints never open. */
 export type Pose = {a1: number; a2: number; a3?: number; hand?: string; hs?: number; front?: boolean; nocap?: boolean};
