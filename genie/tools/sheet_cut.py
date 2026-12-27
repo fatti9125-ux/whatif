@@ -1,11 +1,15 @@
 import cv2,numpy as np,json
-from sheet_upscale import cut as _c
+from up import cut as _c
 import os
 def cut(k,i):
-    f=f'cut/z_{k}_{i}.npz.npy'
-    if not os.path.exists(f): u,a=_c(k,i); np.save(f,np.dstack([u,a]))
-    z=np.load(f); return z[:,:,:3].copy(),z[:,:,3].copy()
-O='/home/user/whatif/genie/public/art/'; M={}
+    f=f'cut/hr_{k}_{i}.npy'; src=f'hr/{k}_{i}.png'
+    if not os.path.exists(f) or os.path.getmtime(f)<os.path.getmtime(src):
+        u=cv2.resize(cv2.imread(src),(3072,3072),interpolation=cv2.INTER_LANCZOS4); d=np.abs(u.astype(int)-u[4,4].astype(int)).max(2); m=((d<22)*255).astype(np.uint8); h,w=m.shape; ff=np.zeros((h+2,w+2),np.uint8)
+        for p in [(0,0),(w-1,0),(0,h-1),(w-1,h-1),(w//2,0),(w//2,h-1),(0,h//2),(w-1,h//2)]:
+            if m[p[1],p[0]]==255: cv2.floodFill(m,ff,p,128)
+        np.save(f,np.dstack([u,np.where(m==128,0,255).astype(np.uint8)]))
+    z=np.load(f); old=np.load(f'cut/z_{k}_{i}.npz.npy')[:,:,3]; return z[:,:,:3].copy(),np.maximum(z[:,:,3],cv2.erode(old,np.ones((15,15),np.uint8)))
+O='png/'; os.makedirs(O,exist_ok=True); M={}
 INK=(42,4,20)  # BGR
 def pts(p): return (np.array(p,float)*2).round().astype(np.int32)
 def pm(p,shape=(3072,3072)): m=np.zeros(shape,np.uint8); cv2.fillPoly(m,[pts(p)],255,cv2.LINE_AA); return m
@@ -35,7 +39,11 @@ def save(n,u,a,scale=1.,extra=None):
     if scale!=1: im=cv2.resize(im,None,fx=scale,fy=scale,interpolation=cv2.INTER_AREA)
     cv2.imwrite(O+n+'.png',im,[cv2.IMWRITE_PNG_COMPRESSION,4]); M[n]=dict(x=round(x0/2,1),y=round(y0/2,1),w=round((x1-x0)/2,1),h=round((y1-y0)/2,1),**(extra or {}))
 W=(255,252,254)
-def soft(u,a,p,n): save(n,u,mul(a,cv2.GaussianBlur(pm(p),(0,0),4)))
+def soft(u,a,p,n):
+    """feature layer (eye, brow): keep the drawing, drop the plain skin around it"""
+    m=pm(p); e=(m>127)&(cv2.erode(m,np.ones((9,9),np.uint8))<128); bg=np.median(u[e].reshape(-1,3),0); near=((np.abs(u.astype(int)-bg).max(2)<34)&(m>127)).astype(np.uint8)
+    n_,l,_,_=cv2.connectedComponentsWithStats(near); t=np.unique(l[e&(near>0)]); out=np.isin(l,t[t>0]).astype(np.uint8)*255; k=mul(a,m); k[cv2.erode(out,np.ones((3,3),np.uint8))>0]=0
+    q,l2,st,_=cv2.connectedComponentsWithStats((k>127).astype(np.uint8)); k[(l2>0)&(st[l2,4]<1500)]=0; save(n,u,cv2.GaussianBlur(k,(0,0),1.2))
 mul=lambda a,m:(a.astype(int)*m//255).astype(np.uint8)
 def dark(u): return cv2.GaussianBlur(((u.max(2)<118)*255).astype(np.uint8),(0,0),1.2)
 SK=(255,226,247)
@@ -46,7 +54,7 @@ tas=[(318,322),(384,322),(418,352),(425,525),(280,525),(285,352)]
 h=u.copy(); lay=dark(u)
 stL=[(538,400),(560,384),(604,384),(622,420),(645,420),(664,385),(692,364),(740,360),(779,375),(772,396),(735,404),(712,424),(700,440),(690,470),(650,500),(600,512),(550,497),(533,450)]
 stR=[(767,366),(790,337),(835,334),(880,352),(900,376),(925,386),(950,360),(932,342),(907,352),(893,345),(908,314),(962,308),(1003,350),(1003,410),(970,452),(900,458),(860,428),(826,398),(800,396),(780,397)]
-save('barq_stL',u,mul(mul(a,pm(stL)),lay)); save('barq_stR',u,mul(mul(a,pm(stR)),lay)); bL=[(588,332),(582,285),(640,268),(688,232),(722,250),(712,288),(660,308),(606,336)]; save('barq_brow',u,mul(mul(a,pm(bL)),lay))
+op=lambda m:mul(m,cv2.GaussianBlur(cv2.dilate(cv2.morphologyEx((m>127).astype(np.uint8)*255,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(31,31))),np.ones((5,5),np.uint8)),(0,0),1.5)); save('barq_stL',u,op(mul(mul(a,pm(stL)),lay))); save('barq_stR',u,op(mul(mul(a,pm(stR)),lay))); bL=[(588,332),(582,285),(640,268),(688,232),(722,250),(712,288),(660,308),(606,336)]; save('barq_brow',u,mul(mul(a,pm(bL)),lay))
 A2=a.copy()
 soft(u,a,[(618,322),(700,302),(728,288),(742,330),(722,368),(655,374),(614,350)],'barq_eyeL'); soft(u,a,[(738,300),(738,262),(754,238),(776,236),(806,278),(812,306),(790,332),(764,320)],'barq_eyeR')
 poly(h,A2,bL,SK); poly(h,A2,[(603,335),(720,296),(738,330),(720,365),(655,374),(618,348)],SK); poly(h,A2,[(735,300),(735,262),(752,236),(775,236),(806,278),(812,306),(792,330),(764,322)],SK); poly(h,A2,[(690,452),(712,425),(735,408),(780,400),(822,386),(838,396),(836,452),(812,488),(775,506),(735,496),(706,474)],SK)
@@ -68,7 +76,6 @@ save('barq_palm',u,mul(a,pm([(1100,370),(1470,370),(1470,600),(1310,622),(1303,7
 save('barq_fist',u,mul(a,pm([(346,985),(350,900),(396,832),(450,820),(490,824),(520,868),(560,874),(620,872),(655,915),(655,980),(606,1050),(545,1078),(470,1055),(425,1028),(385,1008)])),1,dict(wx=390,wy=912,ang=24))
 # ---------------- FATTI
 W=(255,252,254)
-def soft(u,a,p,n): save(n,u,mul(a,cv2.GaussianBlur(pm(p),(0,0),4)))
 def rc(x0,y0,x1,y1): return [(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
 def fatti(i,n,hp,feat):
     u,a=load('fa',i); h=u.copy(); A2=a.copy()
@@ -83,7 +90,9 @@ ba[pm([(400,20),(1300,20),(1300,790),(1015,800),(1000,830),(730,830),(715,800),(
 ba[pm([(724,826),(704,900),(692,1000),(686,1100),(684,1150),(690,1300),(400,1300),(400,800)])>0]=0; ba[pm([(1004,826),(1024,900),(1036,1000),(1042,1100),(1044,1150),(1040,1300),(1330,1300),(1330,800)])>0]=0
 poly(b,ba,[(680,1140),(700,1140),(700,1290),(676,1286)],(110,46,38)); poly(b,ba,[(1050,1140),(1030,1140),(1030,1290),(1056,1286)],(110,46,38)); ln(b,ba,[(684,1130),(677,1290)],14); ln(b,ba,[(1046,1130),(1054,1290)],14); ln(b,ba,[(677,1288),(704,1294)],14); ln(b,ba,[(1054,1288),(1026,1294)],14)
 poly(b,ba,[(760,800),(975,800),(975,831),(760,831)],(236,196,222))
-ln(b,ba,[(740,832),(708,900),(692,1000),(684,1060),(682,1130)],14); ln(b,ba,[(990,832),(1022,900),(1038,1000),(1046,1060),(1048,1130)],14); save('f_body',b,ba)
+ln(b,ba,[(740,832),(708,900),(692,1000),(684,1060),(682,1130)],14); ln(b,ba,[(990,832),(1022,900),(1038,1000),(1046,1060),(1048,1130)],14); ba[pm([(500,700),(752,700),(752,826),(734,834),(500,834)])>0]=0; ba[pm([(1240,700),(980,700),(980,826),(998,834),(1240,834)])>0]=0
+poly(b,ba,[(764,790),(970,790),(966,846),(930,858),(866,862),(802,858),(768,846)],(236,196,222)); ln(b,ba,[(762,792),(760,842)],13); ln(b,ba,[(972,792),(974,842)],13)
+save('f_body',b,ba)
 u,a=load('fa',2); save('fp_head',u,mul(a,pm([(200,20),(960,20),(960,640),(840,770),(690,818),(640,829),(500,829),(440,812),(300,770),(200,600)])))
 save('f_shoe',u,mul(a,pm([(440,1378),(500,1362),(560,1378),(590,1378),(622,1352),(660,1358),(800,1430),(800,1530),(440,1530)])))
 # ---------------- NOOR
@@ -111,6 +120,10 @@ poly(b,ba,[(945,600),(962,640),(975,690),(993,748),(1010,830),(1032,922),(1012,9
 leg=[(500,1540),(500,1430),(630,1350),(588,1290),(585,1190),(780,1190),(852,1262),(838,1295),(780,1335),(728,1358),(715,1540)]
 l=u.copy(); la=mul(a,pm(leg)); poly(l,la,[(600,1100),(800,1100),(845,1262),(770,1262),(604,1215)],(200,224,245)); save('ala_leg',l,la)
 ba[pm([(500,1540),(500,1430),(630,1350),(592,1290),(590,1236),(700,1256),(766,1278),(796,1262),(840,1276),(834,1304),(780,1345),(728,1365),(715,1540)])>0]=0
+cr=[(907,1085),(888,1148),(868,1208),(845,1284)]
+lr=[(907,900),*cr,(880,1335),(880,1540),(1180,1540),(1180,1370),(1072,1330),(1072,1232),(1036,1180),(1012,1060),(984,900)]
+save('ala_legR',u,mul(a,pm(lr))); ba[pm([(910,936),*[(x+3,y) for x,y in cr],(842,1300),(880,1335),(880,1540),(1180,1540),(1180,1370),(1075,1330),(1075,1244),(1048,1232),(1018,1242),(992,1190),(972,1060),(948,936)])>0]=0
+ba=mul(ba,cv2.GaussianBlur(cv2.dilate(cv2.morphologyEx((ba>127).astype(np.uint8)*255,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(19,19))),np.ones((5,5),np.uint8)),(0,0),1.5))
 save('ala_body',b,ba)
 # ---------------- HANDS (from the cast sheets), neutral skin
 def hand(n,k,i,p,w,ang):
@@ -130,8 +143,13 @@ hand('rest','fa',0,[(560,1126),(585,1112),(684,1128),(694,1200),(682,1242),(620,
 hand('grip','fa',3,[(690,868),(712,874),(742,890),(790,900),(803,940),(796,982),(762,1012),(720,1022),(690,995),(676,940)],(690,942),0)
 # ---------------- CROWD
 for n,k,i in(('woman','c3',0),('bro','c3',1),('girl','c3',2),('dad','c2',0),('cousin','c2',1),('shop','c2',2),('student','c2',3),('police','c2',4),('host','c4',3),('driver','c4',4)):
-    u,a=load(k,i); save('c_'+n,u,a,.42)
-json.dump(M,open('/home/user/whatif/genie/src/art.json','w'))
+    u,a=load(k,i); save('c_'+n,u,a,.6)
+for n,k,i,yh,sx,yc,sb in(('woman','c3',0,1062,940,1085,850),('bro','c3',1,1030,872,1085,762),('dad','c2',0,1078,850,1150,795),('shop','c2',2,1264,530,1280,530),('student','c2',3,1052,830,1075,755),('police','c2',4,1184,665,1190,610),('host','c4',3,1246,800,1260,775),('driver','c4',4,1124,745,1180,692)):
+    u,a=load(k,i); top=pm([(0,0),(1536,0),(1536,yh),(0,yh)]); la,ra=a.copy(),a.copy(); keep=np.zeros_like(a)
+    if n=='police': keep=pm([(896,1000),(1000,1000),(1010,1236),(925,1236),(896,1100)]); la[keep>0]=0; ra[keep>0]=0
+    c=[(sx,yh-34),(sx,yc),(sb,1300),(sb,1536)]
+    save(f'w_{n}_b',u,mul(a,np.maximum(top,keep)),.6,dict(yh=yh)); save(f'w_{n}_l',u,mul(la,pm([(0,yh-34),*c,(0,1536)])),.6); save(f'w_{n}_r',u,mul(ra,pm([c[0],(1536,yh-34),(1536,1536),*c[:0:-1]])),.6)
+json.dump(M,open('art_new.json','w'))
 # proof sheet
 R=[]
 for n in M:
