@@ -1,9 +1,7 @@
-import React from 'react'; import {AbsoluteFill} from 'remotion'; import {Person} from './person'; import {Noor} from './noor'; import {Barq} from './barq';
+import React from 'react'; import {AbsoluteFill} from 'remotion'; import {Fatti, Nora, Barqo, Aladdin, Extra, CK} from './cast'; import {Lamp} from './props';
 export const T1: React.FC = () => <AbsoluteFill style={{background: '#b9dcc0'}}><svg viewBox="0 0 1920 1080">
-  {[180, 135].map((V, i) => <Person key={i} x={100 + i * 180} y={330} s={.42} t={1} V={V} face={{yaw: V, blink: 0}} />)}
-  {[0, .125, .25, .375, .5].map((w, i) => <Person key={i} x={450 + i * 170} y={330} s={.42} t={1} V={90} walk={w} face={{yaw: 60, blink: 0}} />)}
-  {[0, .125, .25].map((w, i) => <Person key={i} x={1320 + i * 210} y={330} s={.42} t={1} V={90} walk={w} run face={{yaw: 60, blink: 0}} lean={1} />)}
-  {['woman', 'girl', 'plum'].map((k, i) => <Person key={k} skin={k} x={90 + i * 150} y={600} s={.36} t={1} V={i * 8 - 20} face={{yaw: i * 20 - 30, blink: 0}} />)}
-  <Noor x={300} y={1060} s={.72} t={1} /><Noor x={640} y={1060} s={.72} t={1.4} dir={-1} mood="still" lip={[.8, .2]} Rt={{x: 1130, y: 900, rot: -60, hand: 'two', bend: 1}} />
-  <Barq x={1060} y={800} s={.62} t={1} /><Barq x={1600} y={820} s={.62} t={2} mood="yell" lip={[1, .2]} open={.95} L={{x: 80, y: 250, rot: -110, hand: 'spread', bend: -1}} Rt={{x: 980, y: 250, rot: -70, hand: 'spread', bend: 1, flip: true}} bl={[.3, 12]} br={[.3, -12]} />
+  <Fatti x={150} y={520} s={.33} t={1} head={0} /><Fatti x={430} y={520} s={.33} t={1} Rt={{a1: 40, a2: -46, a3: -20, hand: 'palm'}} lip={[.8, .3]} /><Fatti x={740} y={520} s={.33} t={1} L={{a1: 140, a2: 222, a3: 200, hand: 'palm'}} Rt={{a1: 40, a2: -42, a3: -20, hand: 'palm'}} lip={[.5, -.8]} />
+  <Fatti x={1040} y={520} s={.33} t={1} wide={1} L={{a1: 122, a2: 35, a3: 30, hand: 'hip', front: true}} Rt={{a1: 62, a2: -75, a3: -80, hand: 'point'}} mood="sad" /><Aladdin x={1370} y={520} s={.33} t={1} Rt={{a1: 20, a2: -70, a3: -60, hand: 'palm2'}} /><Extra k="woman" x={1600} y={520} s={.3} t={1} mood="panic" /><Extra k="bro" x={1800} y={520} s={.3} t={1} mood="panic" flip />
+  <Nora x={200} y={1060} s={.34} t={1} /><Nora x={560} y={1060} s={.34} t={1} lip={[.8, .2]} Rt={{a1: 50, a2: -60, a3: -30, hand: 'palm'}} /><Nora x={930} y={1060} s={.34} t={1} lip={[.4, -.8]} Rt={{a1: 60, a2: -80, a3: -84, hand: 'two'}} />
+  <Barqo x={1290} y={1060} s={.34} t={1} lip={[.7, .1]} /><Barqo x={1690} y={1060} s={.34} t={2} mood="yell" wide={1} lip={[1, 0]} L={{a1: 210, a2: 262, a3: 255, hand: 'palm'}} Rt={{a1: -30, a2: -82, a3: -75, hand: 'palm'}} />
 </svg></AbsoluteFill>;
