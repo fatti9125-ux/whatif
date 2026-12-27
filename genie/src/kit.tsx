@@ -18,7 +18,7 @@ const mixv = (a: any, b: any, u: number): any => {
 /** keyframes: [[time, value, blendSeconds?], ...] — value is reached at `time`, blend starts `blend` earlier; slight overshoot */
 export const kf = (t: number, k: any[], bk = .9): any => {
   let v = k[0][1];
-  for (let i = 1; i < k.length; i++) { const [at, val, bl = .22] = k[i]; if (t <= at - bl) break; const u = back(t, at - bl, at, bk); v = mixv(v, val, u); if (typeof val === 'object' && u > .5) for (const q of Object.keys(val)) if (typeof val[q] === 'string') v = {...v, [q]: val[q]}; }
+  for (let i = 1; i < k.length; i++) { const [at, val, bl = .22] = k[i]; if (t <= at - bl) break; const u = typeof val === 'object' ? ease(t, at - bl, at + bl) : back(t, at - bl, at, bk); /* arm poses glide in and out over twice the time */ v = mixv(v, val, u); if (typeof val === 'object') { const was = v.hand, sw = was === 'none' ? .1 : val.hand === 'none' ? .9 : .5; /* a hand shows the moment it leaves its resting place */ if (u > sw) for (const q of Object.keys(val)) if (typeof val[q] === 'string') v = {...v, [q]: val[q]}; } }
   return v;
 };
 export const ik = (S: P, H: P, l1: number, l2: number, bend: number): [P, P] => {
