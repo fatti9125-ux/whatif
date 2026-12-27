@@ -1,0 +1,7 @@
+node_modules/
+out/
+*.log
+# unreleased episode assets: kept out because this repository is public
+public/bg/
+public/audio/
+src/align.json
