@@ -94,14 +94,19 @@ export const Nora: React.FC<NP> = ({x, y, s = 1, t, lip, Rt, roll = 0, hx = 0, h
 const LV: [string, string, string] = ['#f3e2ff', '#cfa9ec', '#ffffff'];
 const BA: ArmStyle = {S: [0, 0], l1: 190, l2: 184, w: [100, 80, 62], c: LV, pre: 'b_', gold: true, hs: 1.12};
 export const BL: Pose = {a1: 132, a2: 38, a3: 30, hand: 'hip', front: true}, BR: Pose = {a1: 48, a2: -52, a3: -30, hand: 'palm2'};
-export type BP = {x: number; y: number; s?: number; t: number; lip?: [number, number]; L?: Pose; Rt?: Pose; roll?: number; hx?: number; hy?: number; brow?: [number, number]; browR?: [number, number]; wide?: number; look?: [number, number]; mood?: 'smile' | 'flat' | 'sad' | 'yell'; lean?: number; flip?: boolean; chest?: number; shut?: number; cap?: number; chew?: number; teary?: number};
+/* the sleeping cap pulled down: the brim slides from its place on the forehead (c 0) to over both eyes (c 1), the cloth follows it */
+const PullCap: React.FC<{c: number}> = ({c}) => { const q = (a: P, b: P) => `${lerp(a[0], b[0], c)} ${lerp(a[1], b[1], c)}`, A = q([508, 322], [512, 352]), B = q([580, 222], [600, 356]), C = q([660, 165], [738, 344]), D = q([768, 168], [842, 282]), band = `M${A}C${B} ${C} ${D}`;
+  return <g><path d={`M470 292C500 226 590 146 726 122C${q([760, 118], [800, 132])} ${q([785, 140], [846, 196])} ${D}C${C} ${B} ${A}Z`} fill="#f2662a" /><path d={`M560 196C600 168 660 142 724 134C${q([740, 140], [772, 170])} ${q([700, 150], [790, 240])} ${q([690, 160], [770, 278])}C${q([640, 170], [700, 312])} ${q([590, 210], [610, 322])} ${q([530, 280], [530, 316])}C528 270 536 226 560 196Z`} fill="#ff7c35" /><path d={`M724 122C${q([760, 118], [800, 132])} ${q([785, 140], [846, 196])} ${D}`} fill="none" stroke={IK} strokeWidth={13} strokeLinecap="round" />
+    <path d={`M476 286C506 222 594 146 724 128`} fill="none" stroke="#8f1c14" strokeWidth={8} strokeLinecap="round" opacity={.55} /><path d={`M640 160Q${q([650, 160], [690, 220])} ${q([650, 165], [676, 300])}`} fill="none" stroke="#a8281a" strokeWidth={8} strokeLinecap="round" opacity={c} />
+    <path d={band} fill="none" stroke={IK} strokeWidth={80} strokeLinecap="round" /><path d={band} fill="none" stroke="#e08a1e" strokeWidth={54} strokeLinecap="round" /><path d={band} fill="none" stroke="#fdb02f" strokeWidth={34} strokeLinecap="round" transform="translate(-3 -9)" /></g>; };
+export type BP = {topL?: boolean; x: number; y: number; s?: number; t: number; lip?: [number, number]; L?: Pose; Rt?: Pose; roll?: number; hx?: number; hy?: number; brow?: [number, number]; browR?: [number, number]; wide?: number; look?: [number, number]; mood?: 'smile' | 'flat' | 'sad' | 'yell'; lean?: number; flip?: boolean; chest?: number; shut?: number; cap?: number; chew?: number; teary?: number};
 /** origin = tip of the smoke tail */
-export const Barqo: React.FC<BP> = ({x, y, s = 1, t, lip, L = BL, Rt = BR, roll = 0, hx = 0, hy = 0, brow = [0, 0], browR = [0, 0], wide = 0, look = [0, 0], mood = 'smile', lean = 0, flip, chest = 0, shut = 0, cap = 0, chew = 0, teary = 0}) => { const id = useId(); const br = Math.sin(t * 2) * 5, e = lip?.[0] || 0, b = blink(t, 7), ease3 = (u: number) => Math.max(0, (u - .7) / .3), fl = Math.sin(t * 2.4) * 2.2; const bs = 1 + chest * .02;
+export const Barqo: React.FC<BP> = ({x, y, s = 1, t, lip, L = BL, Rt = BR, roll = 0, hx = 0, hy = 0, brow = [0, 0], browR = [0, 0], wide = 0, look = [0, 0], mood = 'smile', lean = 0, flip, chest = 0, shut = 0, cap = 0, chew = 0, teary = 0, topL}) => { const id = useId(); const br = Math.sin(t * 2) * 5, e = lip?.[0] || 0, b = blink(t, 7), ease3 = (u: number) => Math.max(0, (u - .7) / .3), fl = Math.sin(t * 2.4) * 2.2; const bs = 1 + chest * .02;
   const sl: ArmStyle = {...BA, S: [448, 672 + br]}, sr: ArmStyle = {...BA, S: [1040, 690 + br]}; const stw = Math.sin(t * 7) * 1.4 + e * 7 + (chew ? Math.sin(t * 15) * 5 : 0);
   return <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) translate(-660 -1480)`}><g transform={`rotate(${lean + fl * .5} 660 1480)`}>
     {!L.front && <Limb st={sl} p={L} left />}{!Rt.front && <Limb st={sr} p={Rt} />}
     <g transform={`translate(0 ${br}) translate(740 900) scale(${bs} 1) translate(-740 -900)`}><Pic n="barq_body" /></g>
-    {L.front && <><Limb st={sl} p={L} left /></>}{Rt.front && <Limb st={sr} p={Rt} />}
+    {L.front && !topL && <><Limb st={sl} p={L} left /></>}{Rt.front && <Limb st={sr} p={Rt} />}
     <g transform={`translate(${hx + look[0] * 1.2} ${hy + br * 1.5 + e * 8 + look[1] * .8 + (chew ? Math.sin(t * 15) * 3 : 0)}) rotate(${roll + look[0] * .12} 720 570)`}><g transform={`rotate(${Math.sin(t * 3.1) * 7 - roll * .8} 350 345)`}><Pic n="barq_tassel" /></g><Pic n="barq_head" />
       <g transform="translate(766 428)"><Lip lip={lip} w={72} h={96} mood={mood} tilt={-8} rest={mood === 'sad' ? 'M-46 34Q4 2 52 24' : mood === 'flat' ? 'M-46 18Q4 12 50 8' : 'M-54 10Q8 46 58 -12'} /></g>
       {/* eyes are the sheet's own drawing, part of the head; only the closed lids are laid over them */}
@@ -109,8 +114,8 @@ export const Barqo: React.FC<BP> = ({x, y, s = 1, t, lip, L = BL, Rt = BR, roll 
       {teary > 0 && [[640, 372], [790, 330]].map(([x, y], i) => { const u = (t * .55 + i * .5) % 1; return <g key={i} opacity={teary}><path d={`M${x - 26} ${y - 6}Q${x} ${y + 12} ${x + 26} ${y - 10}`} stroke="#8fd4ff" strokeWidth={11} strokeLinecap="round" fill="none" /><path transform={`translate(${x + (i ? 22 : -14)} ${y + 16 + u * 90}) scale(${.55 + u * .35})`} opacity={1 - ease3(u)} d="M0 -34Q28 14 0 28Q-28 14 0 -34Z" fill="#8fd4ff" stroke={IK} strokeWidth={9} /></g>; })}
       <g transform={`rotate(${stw * .6} 700 420)`}><Pic n="barq_stL" /></g><g transform={`rotate(${-stw * .6} 800 400)`}><Pic n="barq_stR" /></g>
       <g transform={`translate(0 ${Math.max(-16, Math.min(5, brow[0] - e * 6 - wide * 12))}) rotate(${Math.max(-7, Math.min(7, brow[1]))} 652 290)`}><Pic n="barq_brow" /></g>
-      {cap > 0 && <g transform={`translate(0 48) scale(1 ${1 + cap * .64}) translate(0 -48) rotate(${cap * 5} 560 60)`}><Pic n="barq_cap" /></g>}
-    </g></g></g>; };
+      {cap > .01 && <PullCap c={cap} />}
+    </g>{topL && <Limb st={sl} p={L} left />}</g></g>; };
 /* ------------------------------------------------ front-view walk towards the camera */
 /** One foot of a walk coming at the camera. p = cycle position (distance / 4A), A = half step, H = camera height, Z = distance (all in sheet units).
  *  Stance half: the foot is nailed to the ground, so it slides back exactly as fast as the body comes forward. Swing half: it lifts and passes. */
