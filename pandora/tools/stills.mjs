@@ -1,0 +1,5 @@
+// node tools/stills.mjs <out.jpg> <cols> <w> t1 t2 ...   contact sheet of moments
+import {createCanvas, img} from '../src/engine.mjs'; import {IM} from '../src/fx.mjs'; import {SHOTS, shotAt, frame} from '../src/film.mjs'; import fs from 'fs';
+const [, , out, cols, w, ...ts] = process.argv, W = +w, H = W * 9 / 16, n = ts.length, C = +cols, S = createCanvas(W * C, H * Math.ceil(n / C)), s = S.getContext('2d'), c = createCanvas(W, H), x = c.getContext('2d');
+for (let i = 0; i < n; i++) { const T = +ts[i], q = SHOTS[shotAt(T)]; try { for (const b of ["02B", ...q.bg, ...(q.tr === "whip" ? SHOTS[shotAt(T) - 1]?.bg ?? [] : [])]) IM[b] = await img(b); x.save(); frame(x, T, W / 1920); x.restore(); } catch (e) { console.log('FAIL', T, String(e.stack).split('\n').slice(0, 3).join(' | ')); } x.setTransform(1, 0, 0, 1, 0, 0); s.drawImage(c, (i % C) * W, Math.floor(i / C) * H); s.fillStyle = '#000'; s.fillRect((i % C) * W, Math.floor(i / C) * H, 62, 18); s.fillStyle = '#ff0'; s.font = '14px Fredoka'; s.fillText(ts[i], (i % C) * W + 4, Math.floor(i / C) * H + 14); }
+fs.writeFileSync(out, await S.encode('jpeg', 88)); process.exit(0);
