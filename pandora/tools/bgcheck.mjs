@@ -1,0 +1,6 @@
+// lists shots that use a background they do not declare
+import {createCanvas} from '../src/engine.mjs'; import {IM} from '../src/fx.mjs'; import {SHOTS} from '../src/film.mjs'; import fs from 'fs';
+const b = createCanvas(192, 108), c = createCanvas(96, 54).getContext('2d');
+SHOTS.forEach((s, i) => { const e = SHOTS[i + 1]?.t ?? 980, miss = new Set(); for (const k of Object.keys(IM)) delete IM[k]; const P = new Proxy({}, {}); for (const k of s.bg) if (fs.existsSync(`bg/${k}.jpg`) || fs.existsSync(`bg/${k}.png`)) IM[k] = b; else console.log('no file', s.t, k);
+  for (let n = 0; n < 24; n++) { const T = s.t + .01 + (e - s.t - .02) * n / 23; for (let r = 0; r < 6; r++) { try { c.setTransform(.05, 0, 0, .05, 0, 0); s.fn(c, T, T - s.t); break; } catch (x) { let hit = 0; const m = /'width'/.test(x); if (!m) { console.log(s.t, String(x)); break; } for (let j = 1; j < 32 && !hit; j++) for (const q of ['', 'B']) { const k = String(j).padStart(2, '0') + q; if (IM[k]) continue; IM[k] = b; try { s.fn(c, T, T - s.t); miss.add(k); hit = 1; break; } catch { delete IM[k]; } } if (!hit) { console.log(s.t, '??'); break; } } } } if (miss.size) console.log(s.t, 'missing', [...miss].join()); });
+process.exit(0);

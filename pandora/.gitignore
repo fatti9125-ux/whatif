@@ -5,3 +5,5 @@ bg/
 audio/
 src/align.json
 *.log
+src/events.json
+__pycache__/

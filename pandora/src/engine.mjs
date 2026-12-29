@@ -10,7 +10,7 @@ export const INK = '#1d0a2e', PI2 = Math.PI * 2, D = Math.PI / 180;
 export const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, ss = u => { u = cl(u); return u * u * (3 - 2 * u); };
 export const ease = (T, a, b) => ss((T - a) / (b - a));
 export const eo = (T, a, b) => 1 - Math.pow(1 - cl((T - a) / (b - a)), 3), ei = (T, a, b) => Math.pow(cl((T - a) / (b - a)), 3);
-export const back = (T, a, b, k = 1.9) => { const u = cl((T - a) / (b - a)); return u <= 0 ? 0 : 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
+export const back = (T, a, b, k = 1.9) => { globalThis.EV?.('back', a); const u = cl((T - a) / (b - a)); return u <= 0 ? 0 : 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
 /** damped spring 0 -> 1 starting at a; f = wobbles per second, d = damping */
 export const spring = (T, a, f = 3.2, d = 7) => T <= a ? 0 : 1 - Math.exp(-d * (T - a)) * Math.cos((T - a) * f * PI2);
 export const hit = (T, a, f = 5, d = 8) => T <= a ? 0 : Math.exp(-d * (T - a)) * Math.sin((T - a) * f * PI2); // a jolt that rings out

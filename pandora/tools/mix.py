@@ -1,7 +1,7 @@
 """Soundtrack: voice-over + synthesised effects + original score. usage: python3 tools/mix.py <voiceover.mp3> audio/mix.wav [stem dir]"""
 import numpy as np,subprocess,sys,os
 from scipy.signal import butter,sosfilt,oaconvolve,lfilter; from scipy.io import wavfile
-sr=48000; OFF=.4; END=182.0; CUT=180.2; N=round((OFF+END)*sr); R=np.random.default_rng(5); fx=np.zeros((N,2),np.float32); mu=np.zeros((N,2),np.float32); sin=np.sin; pi=np.pi; E=np.exp
+sr=48000; OFF=.4; END=980.0; CUT=978.0; N=round((OFF+END)*sr); R=np.random.default_rng(5); fx=np.zeros((N,2),np.float32); mu=np.zeros((N,2),np.float32); sin=np.sin; pi=np.pi; E=np.exp
 def T(d): return np.arange(int(d*sr))/sr
 def bp(x,a,b): return sosfilt(butter(2,[a,b],'band',fs=sr,output='sos'),x)
 def put(g,x,v=1,pan=0,bus=None):
@@ -199,6 +199,7 @@ tickt(170.3,.14,600); t_=T(.5); put(170.34,bp(np.sign(sin(2*pi*np.cumsum(150+120
 whoosh(174.28,.18,.18); slide(174.15,300,800,.7,.05); [slide(175.0+i*.25,640,760,.2,.03) for i in range(4)]
 drip(176.8,.1); drip(177.3,.1); shim(177.9,.8,.05); [tickt(178.95+i*.28,.2,1300) for i in range(5)]; buzz(180.28,.12,.08)
 whoosh(180.4,.4,.28,-.4,150,1800); boom(180.62,.55); slide(181.05,300,240,.5,.04)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mix2.py')).read())   # 3:00 to the end
 # ================= voice, room, ducking, master
 raw=subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-t',str(CUT),'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True,check=True).stdout; v=np.frombuffer(raw,np.float32).astype(float).copy(); v[-2400:]*=np.linspace(1,0,2400); vo=np.zeros(N); i=int(OFF*sr); vo[i:i+len(v)]=v[:N-i]
 k=np.zeros(int(.4*sr)); q=R.standard_normal(len(k))*E(-np.arange(len(k))/sr*12); wet=lambda b:np.stack([oaconvolve(b[:,c],np.roll(q,c*431))[:N] for c in(0,1)],1)
