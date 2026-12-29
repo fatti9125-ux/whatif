@@ -1,0 +1,4 @@
+// node tools/cast.mjs <out.jpg> <cols> <cell> '<js list of [name,T,opts]>'   look at puppets on a plain floor
+import {createCanvas} from '../src/engine.mjs'; import * as C from '../src/cast.mjs'; import fs from 'fs'; const {EX, xs} = C;
+const [, , out, cols, cell, js] = process.argv, L = eval(js), n = +cols, s = +cell, H = Math.ceil(L.length / n), c = createCanvas(n * s, H * s), x = c.getContext('2d'); x.fillStyle = '#cfe3ef'; x.fillRect(0, 0, n * s, H * s);
+L.forEach(([a, T, o = {}, h = .86, dx = .5], i) => { x.save(); x.beginPath(); x.rect((i % n) * s, Math.floor(i / n) * s, s, s); x.clip(); x.translate((i % n) * s, Math.floor(i / n) * s); try { C.actor(x, a, s * dx, s * .95, s * h, T, o); } catch (e) { console.log(a, String(e.stack).split('\n').slice(0, 3).join('|')); } x.restore(); }); fs.writeFileSync(out, await c.encode('jpeg', 90));
