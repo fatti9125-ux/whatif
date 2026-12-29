@@ -91,6 +91,8 @@ def do(n):
     if n in ('h_envy','h_mina','h_epi'):
         q=(np.abs(c.astype(int)-np.array([235,248,255])).max(2)<13)&(a>0); q=cv2.dilate(cv2.morphologyEx(q.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5),np.uint8)),np.ones((5,5),np.uint8)); a[(q>0)&(np.arange(2048)[None]<(930 if n=='h_envy' else 560))]=0; a[(q>0)&(np.arange(2048)[None]>(1520 if n=='h_envy' else 1240))]=0
     Y,X=np.mgrid[:2048,:2048]; mn=c.min(2).astype(int); sat=c.max(2).astype(int)-mn; grow=lambda m,k:cv2.dilate(m.astype(np.uint8),np.ones((k,k),np.uint8))>0
+    if n=='p_mina':
+        b,g,r=[c[:,:,k].astype(int) for k in range(3)]; c[grow((r>190)&(g<150)&(b>95),7)&(X>655)&(Y<1200)&(Y>840)]=(44,78,122); a[grow((b>95)&(b>g+25)&(Y>1330)&(X>740),9)&(Y>1300)]=0; a[(X>915)|((Y<705)&(X<700)&(g<70))]=0
     if n=='h_mina': a[grow((mn>205)&(sat<34),5)&~((X>830)&(X<1290)&(Y>150)&(Y<620))]=0
     if n=='h_epi':
         c[(c[:,:,2]>222)&(c[:,:,1]>178)&(c[:,:,0]>188)&((Y>330)|((X>850)&(Y>200)&(X<1235)))]=(231,221,251); cv2.ellipse(c,(835,575),(75,16),6,0,360,(231,221,251),-1)
