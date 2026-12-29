@@ -90,6 +90,14 @@ def do(n):
             if st[i,4]<big*.012: a[lb==i]=0
     if n in ('h_envy','h_mina','h_epi'):
         q=(np.abs(c.astype(int)-np.array([235,248,255])).max(2)<13)&(a>0); q=cv2.dilate(cv2.morphologyEx(q.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5),np.uint8)),np.ones((5,5),np.uint8)); a[(q>0)&(np.arange(2048)[None]<(930 if n=='h_envy' else 560))]=0; a[(q>0)&(np.arange(2048)[None]>(1520 if n=='h_envy' else 1240))]=0
+    Y,X=np.mgrid[:2048,:2048]; mn=c.min(2).astype(int); sat=c.max(2).astype(int)-mn; grow=lambda m,k:cv2.dilate(m.astype(np.uint8),np.ones((k,k),np.uint8))>0
+    if n=='h_mina': a[grow((mn>205)&(sat<34),5)&~((X>830)&(X<1290)&(Y>150)&(Y<620))]=0
+    if n=='h_epi':
+        c[(c[:,:,2]>222)&(c[:,:,1]>178)&(c[:,:,0]>188)&((Y>330)|((X>850)&(Y>200)&(X<1235)))]=(231,221,251); cv2.ellipse(c,(835,575),(75,16),6,0,360,(231,221,251),-1)
+        lt=c.min(2)>150; a[grow(lt&((Y>738)|((Y>712)&(X<880))),5)&(Y>705)]=0
+    if n=='h_lies':
+        for q in ((1313,377,20,34),(1338,472,15,32),(1222,716,42,34),(893,552,20,32),(1083,642,28,18)): cv2.ellipse(c,q[:2],q[2:],0,0,360,tuple(int(v) for v in c[570,1180]),-1)
+        a[grow((mn>120)&(((X<905)&(Y>705))|((X<1010)&(Y>770))),5)]=0
     cv2.imwrite(f'{R}/lay/{n}.png',np.dstack([c,a]))
 if __name__=='__main__':
     os.makedirs(f'{R}/lay',exist_ok=True); N=sys.argv[2:] or list(S)
