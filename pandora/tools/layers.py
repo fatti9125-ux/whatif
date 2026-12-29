@@ -93,6 +93,7 @@ def do(n):
     Y,X=np.mgrid[:2048,:2048]; mn=c.min(2).astype(int); sat=c.max(2).astype(int)-mn; grow=lambda m,k:cv2.dilate(m.astype(np.uint8),np.ones((k,k),np.uint8))>0
     if n=='p_mina':
         b,g,r=[c[:,:,k].astype(int) for k in range(3)]; c[grow((r>190)&(g<150)&(b>95),7)&(X>655)&(Y<1200)&(Y>840)]=(44,78,122); a[grow((b>95)&(b>g+25)&(Y>1330)&(X>740),9)&(Y>1300)]=0; a[(X>915)|((Y<705)&(X<700)&(g<70))]=0
+    if n=='g_epi': a[grow((mn>125)&(sat<70),7)]=0
     if n=='h_mina': a[grow((mn>205)&(sat<34),5)&~((X>830)&(X<1290)&(Y>150)&(Y<620))]=0
     if n=='h_epi':
         c[(c[:,:,2]>222)&(c[:,:,1]>178)&(c[:,:,0]>188)&((Y>330)|((X>850)&(Y>200)&(X<1235)))]=(231,221,251); cv2.ellipse(c,(835,575),(75,16),6,0,360,(231,221,251),-1)
