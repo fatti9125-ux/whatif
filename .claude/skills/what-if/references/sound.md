@@ -1,0 +1,7 @@
+# Sound
+- Voice is king: keep it untouched and clear, around -15 LUFS for the finished film, peaks under -1 dB.
+- Music sits well under the voice (at least 14 dB lower), changes with the scene, and stops for a deadpan line. Only original or licence-free music. When the story visits a place, use a colour of that place's music, quieter than a normal bed.
+- Effects sit on the exact frame of the thing seen: footstep on contact, pop on appearance, squeak, gulp, blink, whoosh only on a real fast move. Not a whoosh on every cut.
+- Room tone or a light ambience for each location.
+- Recurring gag = same sound each time.
+- Take effect times from the animation's own event list, not by ear.

@@ -1,0 +1,6 @@
+// node tools/stills.mjs <out.jpg> <cols> <w> t t t …   (or "mid": the middle of every shot)
+import {createCanvas, img} from '../src/engine.mjs'; import {IM} from '../src/kit.mjs'; import {SHOTS, shotAt, frame, T1} from '../src/film.mjs'; import fs from 'fs';
+const [, , out, cols, w, ...ts] = process.argv, W = +w, H = W * 9 / 16; let TS = ts.map(Number); if (ts[0] === 'mid') TS = SHOTS.map((s, i) => [(ts[1] ? +ts[1] : .5), 0]).map(([u], i) => SHOTS[i].t + ((SHOTS[i + 1]?.t ?? T1) - SHOTS[i].t) * u).filter((_, i) => i >= +(ts[2] || 0) && i < +(ts[3] || 99));
+const R = Math.ceil(TS.length / cols), S = createCanvas(W * cols, (H + 20) * R), s = S.getContext('2d'), c = createCanvas(W, H), x = c.getContext('2d');
+for (const [i, T] of TS.entries()) { for (const n of SHOTS[shotAt(T)].bg) IM[n] = await img(n); x.setTransform(W / 1920, 0, 0, W / 1920, 0, 0); x.globalAlpha = 1; try { frame(x, T); } catch (e) { console.log(T.toFixed(2), e.stack.split('\n').slice(0, 3).join(' | ')); x.reset(); } s.drawImage(c, (i % cols) * W, (i / cols | 0) * (H + 20)); s.fillStyle = '#000'; s.fillRect((i % cols) * W, (i / cols | 0) * (H + 20) + H, W, 20); s.fillStyle = '#fff'; s.font = '15px sans-serif'; s.fillText(shotAt(T) + '  ' + T.toFixed(2), (i % cols) * W + 6, (i / cols | 0) * (H + 20) + H + 15); }
+fs.writeFileSync(out, S.toBuffer('image/jpeg', 88));
