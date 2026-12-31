@@ -53,3 +53,9 @@ The pen tip is at the end of the ink on every frame, and the hand follows the le
 - A hug wraps from the hugger's own shoulders. Do not lay loose sleeves over the other person.
 - When a head comes off for a joke, close the neck with a dark, empty-costume opening: no open outline, nothing that looks like a wound.
 - Extra arms (a many-armed character) copy the pose, never the prop.
+
+## Held props
+- A prop held out to the side: elbow clearly outside the torso, whole arm behind it. Never draw a second "arm only" copy of a character on top; it puts the shoulder on the chest and can show three arms. Give the real arm a target and draw the desk or prop after the character.
+- A grip hand always holds something. No prop: use an open palm.
+- When a hand moves onto the chest it must already be in front before it reaches the torso edge.
+- Check frames from the finished file, not only the preview stills, before sending.
