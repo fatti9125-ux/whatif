@@ -45,6 +45,7 @@ Moving lips on a still body is not acting. In every shot, every character on scr
 
 Move with purpose: anticipation, action, overshoot, settle. No constant bobbing and no camera shake.
 Pose changes are keyframed. Switching a pose with an if/else makes the arm jump in one frame. Blend a hand from a prop target back to the body pose with a weight.
+Signs, notes, boards and props go dead fastest: put a reacting character beside them, let a marker do the writing, let papers sway, drift leaves or confetti. Measure the WHOLE film shot by shot, not a sample, and fix the quietest shots first.
 Measure it: compare moving picture area and near-still frames with the last film the owner praised (that film: 2.4-6% moving area, 4-10% near-still frames).
 
 ## Hugs and many-armed characters
