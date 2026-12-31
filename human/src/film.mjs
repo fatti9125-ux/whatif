@@ -1,7 +1,7 @@
 // What if EVERYONE in your town was pretending to be human? T = seconds of the voiceover.
-import {SHOTS, SFX} from './kit.mjs'; import './a.mjs';
+import {SHOTS, SFX} from './kit.mjs'; import {CLK} from './rig.mjs'; import './a.mjs';
 const more = async f => { try { await import(f); } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; } }; await more('./b.mjs'); await more('./c.mjs');
 export const T0 = -.15, T1 = 831.2, FPS = 30; SHOTS.sort((a, b) => a.t - b.t); SFX.sort((a, b) => a[0] - b[0]);
 export {SHOTS, SFX};
 export const shotAt = T => { let lo = 0, hi = SHOTS.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (T >= SHOTS[m].t) lo = m; else hi = m - 1; } return lo; };
-export const frame = (c, T) => { const i = shotAt(T), s = SHOTS[i]; c.save(); s.fn(c, T, Math.max(0, T - s.t)); c.restore(); };
+export const frame = (c, T) => { const i = shotAt(T), s = SHOTS[i]; CLK.t0 = s.t; CLK.t1 = SHOTS[i + 1]?.t ?? T1; c.save(); s.fn(c, T, Math.max(0, T - s.t)); c.restore(); };

@@ -34,8 +34,21 @@ The object sits in or over the palm, with fingers or thumb in front of part of i
 - Mouth shapes from the aligned sounds: closed for M/B/P, teeth on lip for F/V, wide, round, open, rest. Only the person speaking moves their mouth; narration moves nobody's.
 - A speaker also leans, gestures once per phrase, blinks and shifts gaze. The listener reacts.
 
-## Life without wobble
-Breathing is barely visible. No constant bobbing, no idle camera drift that shakes the picture. Move with purpose: anticipation, action, overshoot, settle. Hold a good pose. Blink every 2-4 s and on head turns.
+## Acting layer (the owner called a film without it "no proper animation")
+Moving lips on a still body is not acting. In every shot, every character on screen needs:
+- **A blink inside the shot.** Time blinks from the start of the shot, not from a film-wide timer: the first at 0.4-1.0 s, then every 1.8-2.6 s. Most shots last under 3 s, so a global timer lets many end before anyone blinks. Count blinks per shot; none may be zero.
+- **A pose for the feeling**: head tilt, lean from planted feet, shoulders, arms. Listeners take one too (hand on hip, clenched, shrug).
+- **A new gesture per phrase** for the speaker. Do not repeat one gesture (such as fist on chest) shot after shot.
+- **Accents on stressed words**: brow and eye lift, small nod, arm beat.
+- **Expressions pushed past "correct"** so they read on a phone, with a quick squash on the change.
+- Animals: head sway, panting, tail, ears.
+
+Move with purpose: anticipation, action, overshoot, settle. No constant bobbing and no camera shake.
+Pose changes are keyframed. Switching a pose with an if/else makes the arm jump in one frame. Blend a hand from a prop target back to the body pose with a weight.
+Measure it: compare moving picture area and near-still frames with the last film the owner praised (that film: 2.4-6% moving area, 4-10% near-still frames).
+
+## Hugs and many-armed characters
+A hug is one character's arms from their own shoulders, behind the other body, with only the forearms drawn in front. Both faces stay visible. Extra arms use the same arm rig; never loose sleeves. Lowest pair reaches furthest and is drawn at the back.
 
 ## Writing, signing
 The pen tip is at the end of the ink on every frame, and the hand follows the letters.
