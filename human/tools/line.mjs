@@ -1,0 +1,6 @@
+// node tools/line.mjs <out.jpg> [name [view]]   the whole cast, or one character in every expression and arm pose
+import {createCanvas} from '../src/engine.mjs'; import {who, CAST, EX, ARM, label, badgers, headOnly} from '../src/rig.mjs'; import fs from 'fs';
+const [, , out, n, v] = process.argv, N = Object.keys(CAST), c = createCanvas(1920, n ? 2000 : 2000), x = c.getContext('2d'); x.fillStyle = '#cfe3ea'; x.fillRect(0, 0, 1920, 2000); const go = f => { x.save(); try { f(); } catch (e) { console.log(e.stack.split('\n').slice(0, 3).join('|')); } x.restore(); };
+if (!n) { N.forEach((k, i) => { const X = 130 + (i % 9) * 208, Y = 460 + (i / 9 | 0) * 490; go(() => who(x, k, X, Y, 400, 1.3, {ex: 'happy', L: i % 2 ? undefined : 'hip', R: ['down', 'wave', 'shrug'][i % 3], wings: k.startsWith('fatti') && i > 20 ? 1 : 0})); label(x, k, X, Y + 18, 20); }); go(() => badgers(x, 1720, 1930, 420, 1)); go(() => headOnly(x, 'post', 1500, 1850, 200, 1, {ex: 'ok'})); }
+else { const E = Object.keys(EX), A = Object.keys(ARM); E.forEach((k, i) => { const X = 120 + (i % 9) * 210, Y = 460 + (i / 9 | 0) * 490; go(() => who(x, n, X, Y, 410, 1.3 + i * .01, {ex: k, v, L: A[i % A.length], R: A[(i * 7 + 3) % A.length]})); label(x, k + ' ' + A[i % A.length] + '/' + A[(i * 7 + 3) % A.length], X, Y + 18, 17); }); }
+fs.writeFileSync(out, c.toBuffer('image/jpeg', 90));

@@ -16,3 +16,10 @@ Render in short chunks that can resume, 4K (3840x2160), 30 fps, H.264 yuv420p, A
 Deliver **one** file. The chat send limit is about 400 MB; compress in two passes if needed and offer the bigger master. Say honestly what was not checked (for example, sound that was measured but not heard).
 
 The owner's art, voice and scripts stay out of public repositories; only code goes in.
+
+## Long films (over 5 minutes)
+- Draw every moment about 0.4 s apart at tiny size first, in parallel, to catch crashes before a render.
+- Watch the small render as sheets of two frames a second for the whole film, then the walks at 6-9 frames a second.
+- Look for: text hidden behind a head, props or icons cut at the frame edge, a small object alone in a big empty frame, a still that does not move for over a second.
+- Most one-frame "jumps" a checker reports are blinks. Look at three frames around each before changing anything.
+- Do not edit the scene code while a chunked render is running: later chunks would use the new version.

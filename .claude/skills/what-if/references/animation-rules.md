@@ -37,3 +37,10 @@ The pen tip is at the end of the ink on every frame, and the hand follows the le
 - Number and letter heads are never mirrored. To turn, slide the features, the pupils and the feet.
 - Characters behind a counter, desk or table: redraw that part of the background over them, and make sure shoulders show above it.
 - A hand that passes an object: both hands reach the same point on the same frame, then the object changes owner.
+
+## Hands that must touch something
+- Give the hand the contact point in screen coordinates and let the arm reach it; stretch the arm rather than leave a gap. Never draw an iron, letter, box or mask near a hand and hope they meet.
+- Objects held in front of the chest need visible fingers on both edges.
+- A hug wraps from the hugger's own shoulders. Do not lay loose sleeves over the other person.
+- When a head comes off for a joke, close the neck with a dark, empty-costume opening: no open outline, nothing that looks like a wound.
+- Extra arms (a many-armed character) copy the pose, never the prop.
