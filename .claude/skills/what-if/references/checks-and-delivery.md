@@ -45,3 +45,8 @@ The owner's art, voice and scripts stay out of public repositories; only code go
 - View one frame per shot (about 60% into it) at 480 px wide, 28 to a sheet, before the 4K render. This pass found what strips and number scans missed: a whistle under the chin, a grabbing hand that landed below the waist, a wrong leg colour, and a label whose letters the font does not have (empty boxes).
 - Hands that grab, polish or hold stay at chest height, never in front of the hips of anybody on screen.
 - Render from a frozen copy only after linking `node_modules` into it, and compare one frame with lettering from the first finished chunk. Once a whole 4K render came out in a plain fallback font because the copy could not find the fonts. The engine now stops when a font is missing.
+
+## Small fix after the full 4K encode
+- Before rendering, draw every traced head on bright green: a see-through sliver shows at once (the coach had one). Put skin behind it.
+- A prop that moves to the mouth or hand must disappear from where it hung (the coach had two whistles).
+- No need to re-encode the whole film: redraw the shots from one keyframe to another, encode them with `-crf` chosen so the SPS/PPS bytes equal the film's (25 in this episode), split the film with `-f segment -segment_frames … -c copy`, join with the concat demuxer, then check frame count, timestamps, full decode and the frames at each join.
