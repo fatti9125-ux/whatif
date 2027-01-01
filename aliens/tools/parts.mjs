@@ -1,0 +1,5 @@
+// contact sheet of traced parts:  node tools/parts.mjs out.jpg cols cell name …
+import {createCanvas, art} from '../src/engine.mjs'; import fs from 'fs';
+const [, , out, C, W, ...N] = process.argv, c = +C, w = +W, S = createCanvas(c * w, Math.ceil(N.length / c) * w), x = S.getContext('2d'); x.fillStyle = '#9fb4c8'; x.fillRect(0, 0, 9999, 9999);
+N.forEach((n, i) => { const a = art(n), [x0, y0, x1, y1] = a.b, k = Math.min((w - 20) / (x1 - x0), (w - 34) / (y1 - y0)); x.save(); x.translate((i % c) * w + 10, (i / c | 0) * w + 24); x.scale(k, k); x.translate(-x0, -y0); for (const p of a.p) { x.beginPath(); let j = 0; const q = p.pts; for (const o of p.ops) o === 'M' ? x.moveTo(q[j++], q[j++]) : o === 'L' ? x.lineTo(q[j++], q[j++]) : o === 'C' ? x.bezierCurveTo(q[j++], q[j++], q[j++], q[j++], q[j++], q[j++]) : x.closePath(); x.fillStyle = p.fill; x.fill(); } x.restore(); x.fillStyle = '#000'; x.font = '16px sans-serif'; x.fillText(n, (i % c) * w + 6, (i / c | 0) * w + 18); });
+fs.writeFileSync(out, S.toBuffer('image/jpeg', 88));

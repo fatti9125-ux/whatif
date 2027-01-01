@@ -1,0 +1,4 @@
+// line-up / expression sheet:  node tools/line.mjs out.jpg W H cols name[:ex[:L:R[:v]]] …
+import {createCanvas} from '../src/engine.mjs'; import {who, CAST} from '../src/rig.mjs'; import fs from 'fs';
+const [, , out, W, H, C, ...N] = process.argv, w = +W, h = +H, k = +C, S = createCanvas(k * w, Math.ceil(N.length / k) * h), c = S.getContext('2d'); c.fillStyle = '#8ba3bf'; c.fillRect(0, 0, 9999, 9999);
+N.forEach((s, i) => { const [n, ex, L, R, v, w0] = s.split(':'), x = (i % k) * w, y = (i / k | 0) * h; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); const d = CAST[n]; try { who(c, n, x + w / 2, y + h - 14, h - 50, 1000 + i * .37, {ex: ex || 'ok', L: L || undefined, R: R || undefined, v: v || undefined, walk: !!w0, noblink: 1, mute: 1}); } catch (e) { console.log(s, e.stack.split('\n').slice(0, 3).join('|')); } c.restore(); c.fillStyle = '#000'; c.font = '14px sans-serif'; c.fillText(s, x + 4, y + 14); }); fs.writeFileSync(out, S.toBuffer('image/jpeg', 88));

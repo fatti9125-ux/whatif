@@ -77,3 +77,13 @@ The pen tip is at the end of the ink on every frame, and the hand follows the le
 - A grip hand always holds something. No prop: use an open palm.
 - When a hand moves onto the chest it must already be in front before it reaches the torso edge.
 - Check frames from the finished file, not only the preview stills, before sending.
+
+## Whole-figure poses that bend (fastest good result)
+When a sheet has a strong full-body pose, trace it as one drawing and bend it a little on every frame instead of cutting it into parts: head tilt about the neck, arm wave about the elbow, ears, antennas, tail. The live face is drawn in the same head transform. No joints can show.
+- A bend has a soft edge. If a waving hand is close to an antenna or ear, exclude that area from the hand's bend, or it tears.
+- After cutting a pose out of a sheet, run the cut check (does a cut line slice through paint?) and view every pose at full size. Clipped antenna tips, ears and fingertips are the usual faults.
+
+## Reactions and elbows
+- A change of expression gives one soft rise and settle. Never an up-down-up spring: in a close-up it reads as a shaking picture. The same goes for the settle at the start of a shot.
+- A fist or grip straight below or beside the shoulder leaves the elbow free to flip sides. Use a pose that is clearly bent outward, then run the arm scan.
+- A hand on a switch or lever slides there over about 0.25 s, before the switch flips.

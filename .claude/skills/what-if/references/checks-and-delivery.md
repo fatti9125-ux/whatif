@@ -29,3 +29,13 @@ The owner's art, voice and scripts stay out of public repositories; only code go
 - A late fix does not need a full render: list the shots that use the changed part, delete every chunk those shots touch, render only those, then join and encode again. Recheck the finished file.
 - Look at a few finished frames at full size. Contact sheets hide small faults such as a neck in the wrong colour.
 - Do not edit the scene code while a chunked render is running: later chunks would use the new version.
+
+## Fast order for daily episodes
+1. Copy the newest episode folder; keep rig, kit, engine, tools. Replace cast, backgrounds and scenes.
+2. Trace sheets, run the cut check, view the line-up once at full size. Fix cut-outs before any scene exists.
+3. Write all shots in 3-4 scene files, with a crash test and stills per file as you go.
+4. Low-resolution film. Then, together: strips of the whole film, arm scan, shake scan, blink count, motion measure. Collect every fault before fixing.
+5. Fix, scan again, and only then start the 4K render, from a frozen copy of the code.
+6. Mix the sound and write the skill notes while it renders. Encode, then check the finished file.
+- Starting the 4K render before the scans are read costs a restart.
+- A large frame-difference number alone proves nothing; look at the difference picture, then track the movement.
