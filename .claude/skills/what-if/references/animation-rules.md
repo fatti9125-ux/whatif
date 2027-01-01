@@ -87,3 +87,9 @@ When a sheet has a strong full-body pose, trace it as one drawing and bend it a 
 - A change of expression gives one soft rise and settle. Never an up-down-up spring: in a close-up it reads as a shaking picture. The same goes for the settle at the start of a shot.
 - A fist or grip straight below or beside the shoulder leaves the elbow free to flip sides. Use a pose that is clearly bent outward, then run the arm scan.
 - A hand on a switch or lever slides there over about 0.25 s, before the switch flips.
+
+## Cut-outs: check the heads big
+- Painting out the sheet's eyes, brows or mouth can wipe out the head outline beside them. Redraw that outline as a line, and erase splashes, tears and brow stubs that stick out past it.
+- The crop line must pass outside hair tips, fins and ears.
+- Run `tools/heads.mjs` (every head large, calm and shocked face, on a pink ground) before any scene is built, and compare with the sheet. In small contact sheets these faults are invisible; in 4K they are obvious.
+- Raised brows stay inside the head. A painted mouth or beard hole under the live mouth gives two mouths.
