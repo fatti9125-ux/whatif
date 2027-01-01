@@ -9,6 +9,9 @@ Before the long render, look at real frames (strips of 6-10 frames through every
 - [ ] props in the hand; no prop or lettering over a face
 - [ ] heads inside the frame, no large empty top, no picture edge or stretched border visible
 - [ ] every shot declares every background it uses
+- [ ] every character blinks inside the shot (except a deliberate stare or closed eyes)
+- [ ] signs, boards and notes have movement and someone reacting
+- [ ] unmasked or transformed characters have one skin colour from head to hands
 - [ ] paused frames contain nothing awkward
 
 Render in short chunks that can resume, 4K (3840x2160), 30 fps, H.264 yuv420p, AAC. Then on the finished file: length, size, full decode, unintended black or frozen runs, one-frame jumps, loudness and peak, sync of a few words at the start, middle and end.
@@ -22,4 +25,7 @@ The owner's art, voice and scripts stay out of public repositories; only code go
 - Watch the small render as sheets of two frames a second for the whole film, then the walks at 6-9 frames a second.
 - Look for: text hidden behind a head, props or icons cut at the frame edge, a small object alone in a big empty frame, a still that does not move for over a second.
 - Most one-frame "jumps" a checker reports are blinks. Look at three frames around each before changing anything.
+- Measure movement on the whole film, by quarter. Short samples once read 3-6% near-still frames when the real film had 10-21%. Quote only numbers taken from the finished file.
+- A late fix does not need a full render: list the shots that use the changed part, delete every chunk those shots touch, render only those, then join and encode again. Recheck the finished file.
+- Look at a few finished frames at full size. Contact sheets hide small faults such as a neck in the wrong colour.
 - Do not edit the scene code while a chunked render is running: later chunks would use the new version.

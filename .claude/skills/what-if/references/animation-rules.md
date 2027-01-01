@@ -48,7 +48,9 @@ Pose changes are keyframed. Switching a pose with an if/else makes the arm jump 
 Signs, notes, boards and props go dead fastest: put a reacting character beside them, let a marker do the writing, let papers sway, drift leaves or confetti. Measure the WHOLE film shot by shot, not a sample, and fix the quietest shots first.
 Measure it: compare moving picture area and near-still frames with the last film the owner praised (that film: 2.4-6% moving area, 4-10% near-still frames).
 
+## Costumes, masks and transformations
 - **One skin per creature.** When a mask comes off, the neck, hands and any bare arm take the creature's own colour. Check every unmasked character close up, not only in the crowd.
+- **A strange body must look deliberate.** A story clue (zip on the neck, extra arms) that appears without a beat of its own looks like a drawing mistake. Give it a reaction, a sound or a close look the first time, and tell the owner about such clues when sending the film.
 
 ## Hugs and many-armed characters
 A hug is one character's arms from their own shoulders, behind the other body, with only the forearms drawn in front. Both faces stay visible. Extra arms use the same arm rig; never loose sleeves. Lowest pair reaches furthest and is drawn at the back.

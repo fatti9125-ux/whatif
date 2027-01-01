@@ -24,6 +24,7 @@ Choose the face before the pose. Each shot has a clear feeling that can be read 
 - Each shot differs from the last in size, angle or colour. Something new at least every 3 s.
 
 ## Keep them watching
+The owner cares most about the opening: give it more polish than any other minute, and no still frames in the first 30 s.
 First seconds: a question nobody has answered yet. Tease the danger inside the first 40 s. End on a joke or a hook, not a fade.
 
 ## Expression timing that worked
