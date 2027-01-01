@@ -1,0 +1,9 @@
+node_modules
+out/
+art/
+bg/
+audio/
+src/align.json
+src/events.json
+*.log
+__pycache__/

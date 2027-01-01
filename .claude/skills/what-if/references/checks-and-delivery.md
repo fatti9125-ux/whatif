@@ -39,3 +39,8 @@ The owner's art, voice and scripts stay out of public repositories; only code go
 6. Mix the sound and write the skill notes while it renders. Encode, then check the finished file.
 - Starting the 4K render before the scans are read costs a restart.
 - A large frame-difference number alone proves nothing; look at the difference picture, then track the movement.
+- Whole-film scans in Python (`bounce.py`) are slow on a 14-minute film: cut the film into four time ranges and run them together.
+- A 40-second strip at 2.5 frames a second (10 x 10 tiles) shows a whole minute of story at a glance: good for acting and framing, too small for faults in a face. Follow it with full-size stills of each character's blink, open mouth and raised arms.
+- Busy 4K scenes (rain, crowds) can need about 9 Mbit/s. Render near-lossless chunks, then encode once to fit the send limit.
+- View one frame per shot (about 60% into it) at 480 px wide, 28 to a sheet, before the 4K render. This pass found what strips and number scans missed: a whistle under the chin, a grabbing hand that landed below the waist, a wrong leg colour, and a label whose letters the font does not have (empty boxes).
+- Hands that grab, polish or hold stay at chest height, never in front of the hips of anybody on screen.

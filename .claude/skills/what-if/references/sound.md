@@ -5,3 +5,5 @@
 - Room tone or a light ambience for each location.
 - Recurring gag = same sound each time.
 - Take effect times from the animation's own event list, not by ear.
+
+- Effects 14 dB under the voice during speech are heard; 19 dB under are lost. Where the narrator announces silence, keep music and effects out, but the narrator's own words remain.

@@ -93,3 +93,10 @@ When a sheet has a strong full-body pose, trace it as one drawing and bend it a 
 - The crop line must pass outside hair tips, fins and ears.
 - Run `tools/heads.mjs` (every head large, calm and shocked face, on a pink ground) before any scene is built, and compare with the sheet. In small contact sheets these faults are invisible; in 4K they are obvious.
 - Raised brows stay inside the head. A painted mouth or beard hole under the live mouth gives two mouths.
+
+## Object characters (volcano, hair, curtain, school building)
+- The owner does not want "image drag": a picture that only slides, tilts or stretches. Trace the body, paint the features out, and give it live eyes, lids, mouth, jointed arms and walking feet.
+- After painting a face out, view the blink frame at full size. Specks of the old brows, mouth and nose show only when the lids are down; cover them from a small list of patches in the body colour.
+- If a traced head looks ragged, redraw it as one clean vector shape.
+- Give a pose over time as keyframes (`[[time, pose, blend]]`). Blend a hand on and off a target with a weight.
+- Pouring something brown or white: draw a labelled jug and a visible source, or it can look crude when paused.

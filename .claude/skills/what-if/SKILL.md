@@ -28,7 +28,7 @@ Read [references/animation-rules.md](references/animation-rules.md) before drawi
 
 ## Starting point
 - If the project holds an earlier episode's code, start from the newest one (rig, acting layer, lip-sync, render and check tools) and replace the cast and scenes. Do not rebuild the rig from nothing.
-- Newest episode code: `aliens/` (rig, acting layer, bending poses, vector space sets, sound mixer, and the scan tools `heads.mjs`, `armscan.sh`, `bounce.py`, `cutcheck.py`, `smoke.mjs`).
+- Newest episode code: `excuses/` (14 minutes; jointed rig with live hands on traced heads, acting layer, `K`/`S`/`R` shot helpers, sound mixer, and the scan tools `heads.mjs`, `armscan.sh`, `bounce.py`, `cutcheck.py`, `smoke.mjs`, `stills.mjs`). `aliens/` holds the vector space sets and bending whole-figure poses.
 - The quality target is the last film the owner praised (the genie film). Watch it frame by frame before animating, and compare with it again before sending.
 
 ## The owner's standing notes

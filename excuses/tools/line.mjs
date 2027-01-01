@@ -1,0 +1,5 @@
+// node tools/line.mjs out.jpg cellW h name[:ex[:L[:R[:mode]]]] …   full figures in a row (mode w = walking)
+import {createCanvas} from '../src/engine.mjs'; import {who, label} from '../src/rig.mjs'; import fs from 'fs';
+const [, , out, cw, h, ...a] = process.argv, W = +cw, HH = +h, k = Math.floor(1900 / W), R = Math.ceil(a.length / k), c = createCanvas(W * k, R * (HH + 70)), x = c.getContext('2d'); x.fillStyle = '#cfe3ea'; x.fillRect(0, 0, 9999, 9999);
+a.forEach((s, i) => { const [n, ex, L, r, m] = s.split(':'), X = W * (i % k + .5), Y = (i / k | 0) * (HH + 70) + HH + 40; x.save(); try { who(x, n, X, Y, HH * (/^(bm|goose|br|vo|ts|sho|soc|ha|wo|cl|bi)/.test(n) ? .72 : .95), 1.3, {ex: ex || 'ok', L: L || undefined, R: r || undefined, noauto: 1, noblink: 1, mute: 1, ...(m === 'w' ? {walk: 1, ph: .12} : {})}); } catch (e) { console.log(n, e.stack.split('\n').slice(0, 3).join('|')); x.reset(); } x.restore(); label(x, s, X, Y + 16, 16); });
+fs.writeFileSync(out, c.toBuffer('image/jpeg', 90));
