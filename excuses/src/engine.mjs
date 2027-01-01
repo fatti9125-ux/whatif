@@ -4,7 +4,7 @@ import {createCanvas, loadImage, GlobalFonts, Path2D} from '@napi-rs/canvas';
 import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const F = ROOT + '/node_modules/@fontsource/';
-for (const [f, n] of [['lilita-one/files/lilita-one-latin-400-normal.woff2', 'Lilita'], ['bangers/files/bangers-latin-400-normal.woff2', 'Bangers'], ['fredoka/files/fredoka-latin-700-normal.woff2', 'Fredoka'], ['special-elite/files/special-elite-latin-400-normal.woff2', 'Elite'], ['patrick-hand/files/patrick-hand-latin-400-normal.woff2', 'Patrick']]) GlobalFonts.registerFromPath(F + f, n);
+for (const [f, n] of [['lilita-one/files/lilita-one-latin-400-normal.woff2', 'Lilita'], ['bangers/files/bangers-latin-400-normal.woff2', 'Bangers'], ['fredoka/files/fredoka-latin-700-normal.woff2', 'Fredoka'], ['special-elite/files/special-elite-latin-400-normal.woff2', 'Elite'], ['patrick-hand/files/patrick-hand-latin-400-normal.woff2', 'Patrick']]) { if (!fs.existsSync(F + f)) throw Error("font missing: " + F + f); GlobalFonts.registerFromPath(F + f, n); }
 export const INK = '#12040f', PI2 = Math.PI * 2, D = Math.PI / 180;
 /* ---------- maths */
 export const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, ss = u => { u = cl(u); return u * u * (3 - 2 * u); };
