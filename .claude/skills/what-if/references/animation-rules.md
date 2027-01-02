@@ -46,7 +46,8 @@ Moving lips on a still body is not acting. In every shot, every character on scr
 Move with purpose: anticipation, action, overshoot, settle. No constant bobbing and no camera shake.
 Pose changes are keyframed. Switching a pose with an if/else makes the arm jump in one frame. Blend a hand from a prop target back to the body pose with a weight.
 Signs, notes, boards and props go dead fastest: put a reacting character beside them, let a marker do the writing, let papers sway, drift leaves or confetti. Measure the WHOLE film shot by shot, not a sample, and fix the quietest shots first.
-Measure it: compare moving picture area and near-still frames with the last film the owner praised (that film: 2.4-6% moving area, 4-10% near-still frames).
+Measure it: compare moving picture area and near-still frames with the last film the owner praised (that film: 2.4-6% moving area, 4-10% near-still frames). `mafia/tools/motion.py` gives the numbers for each shot, so you can see which shots are still. The still ones are nearly always prop close-ups with nobody in them: let things arrive one by one, swing or tremble on the spoken word, and add a few drifting dust specks (`motes` in `mafia/src/h2.mjs`). Leave planned silences quiet.
+- Never fade a character out: the layers fade separately and the eyes stay floating in the air. Let them vanish in a puff, walk off, or cut away.
 
 ## Costumes, masks and transformations
 - **One skin per creature.** When a mask comes off, the neck, hands and any bare arm take the creature's own colour. Check every unmasked character close up, not only in the crowd.
