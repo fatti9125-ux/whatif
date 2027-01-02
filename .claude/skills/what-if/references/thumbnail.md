@@ -12,3 +12,8 @@ Starting rules, not yet tested on the channel. Replace them with what the owner 
 - Look at it at about 320 px wide before sending. If the idea is not clear, simplify.
 - Recommend one idea, plus one or two different ones for an A/B test.
 - YouTube limits the file size of thumbnails: export a JPG small enough to upload, and check the current limit.
+
+## The look the owner asked for (Normalton thumbnail)
+- Huge round-headed hero with an extreme face on one side, the strange character on the other, sunny saturated street behind, warm rays behind the strange one.
+- One white speech bubble: heavy italic capitals, one line red, one line black, a line the character really says. One yellow tag with a thick dark outline and an arrow ("MY MOM").
+- Painted light on the flat vectors: soft purple shadow on the lower left, overlay rim on the upper right, thick dark contour, pale glow. Code: `human/tools/thumb.mjs`.
