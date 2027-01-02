@@ -50,3 +50,6 @@ The owner's art, voice and scripts stay out of public repositories; only code go
 - Before rendering, draw every traced head on bright green: a see-through sliver shows at once (the coach had one). Put skin behind it.
 - A prop that moves to the mouth or hand must disappear from where it hung (the coach had two whistles).
 - No need to re-encode the whole film: redraw the shots from one keyframe to another, encode them with `-crf` chosen so the SPS/PPS bytes equal the film's (25 in this episode), split the film with `-f segment -segment_frames … -c copy`, join with the concat demuxer, then check frame count, timestamps, full decode and the frames at each join.
+
+- After the scans, look at every jump the arm scan lists as five consecutive frames side by side. Most are cuts inside a shot; the real faults show at once.
+- An underline drawn under lettering must be checked as a still: a few pixels too high and it crosses the words out.

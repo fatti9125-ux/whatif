@@ -119,3 +119,12 @@ When a sheet has a strong full-body pose, trace it as one drawing and bend it a 
 - When the ground slides down, put sky behind it, or a black strip opens at the top.
 - Glow goes behind the body with a small touch over the hands. A big glow on top washes the clothes out.
 - A page with a secret: reveal it by moving the camera or lifting something off it, not by letting the words appear.
+
+## Lessons from the 18-minute mafia film
+- One pair of arms per person. A giant close-up arm next to the person it belongs to reads as a third arm. Use the character's own arm with a target, and draw the fist again on top of the prop. Giant hands only work when their owner is out of frame.
+- A hand that touches the speaker's own face needs the whole sleeve drawn over the head, shoulder to fist. If only the fist is in front, it floats.
+- A traced guest with a fixed pose cannot hand anything over. Let the thing flutter down, slide along the table or arrive on a tray.
+- Turning pale or grey: recolour the head and keep its black outline (saturation, then overlay or multiply, masked to the head). A see-through white layer looks like fog.
+- Check what a face name really draws before using it: `frozen` is a wide grin, so it is wrong for fear. Crowd faces follow the same rule.
+- A mystery character: decide early how often the face may show. Use back views, a blank face in thought bubbles and distance until the reveal.
+- People sitting on steps: knees together, coat or skirt laid over them.

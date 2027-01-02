@@ -8,3 +8,6 @@
 
 - Effects 14 dB under the voice during speech are heard; 19 dB under are lost. Where the narrator announces silence, keep music and effects out, but the narrator's own words remain.
 - If the narrator reads a stage direction aloud ("long silence", "pause"), mute those words, keep the gap, and tell the owner which ones were muted.
+
+- The artwork and the voice can disagree (the voice said "green raincoat", the coat is purple). Removing one word works: cut at the quietest points, join with a 14 ms crossfade, move the rest of the phrase earlier and lengthen the pause after it, so nothing later shifts. Move the word and sound times too, run recognition again, and tell the owner.
+- Give each side of the story its own music and bring it back: the family has a mandolin waltz, the grandmother has the same tune slowed down on a music box, the rich have a string waltz.
