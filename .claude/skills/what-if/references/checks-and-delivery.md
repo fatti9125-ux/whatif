@@ -50,3 +50,4 @@ The owner's art, voice and scripts stay out of public repositories; only code go
 - Before rendering, draw every traced head on bright green: a see-through sliver shows at once (the coach had one). Put skin behind it.
 - A prop that moves to the mouth or hand must disappear from where it hung (the coach had two whistles).
 - No need to re-encode the whole film: redraw the shots from one keyframe to another, encode them with `-crf` chosen so the SPS/PPS bytes equal the film's (25 in this episode), split the film with `-f segment -segment_frames … -c copy`, join with the concat demuxer, then check frame count, timestamps, full decode and the frames at each join.
+- Size for a 15-minute 4K film (send limit 400 MiB): `-preset medium -crf 26.5` gave 383 MiB and stayed sharp; `faster` at the same crf gave 415 MiB and was refused. Time a few chunks and project the total before rendering everything.
