@@ -1,0 +1,24 @@
+{
+  "name": "mafia",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/fredoka": "^6.0.0",
+    "@fontsource/lilita-one": "^6.0.0",
+    "@fontsource/patrick-hand": "^6.0.1",
+    "@fontsource/special-elite": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "bezier-easing": "^3.2.0",
+    "flubber": "^0.4.2",
+    "simplex-noise": "^4.0.3",
+    "svgpath": "^2.8.0"
+  }
+}
