@@ -53,3 +53,6 @@ The owner's art, voice and scripts stay out of public repositories; only code go
 
 - After the scans, look at every jump the arm scan lists as five consecutive frames side by side. Most are cuts inside a shot; the real faults show at once.
 - An underline drawn under lettering must be checked as a still: a few pixels too high and it crosses the words out.
+- Count blinks with `mafia/tools/blinks.sh <workdir>`: it lists everyone on screen for over 1.2 s without one. A shot with several parts needs the shot clock reset at each part (`CLK.t0 = start of the part`), or people who arrive late never blink.
+- Do not run whole-film scans beside the 4K render: both slow down badly. Run the blink count, arm scan and walk strips on the low-resolution film first.
+- A fix may go into the frozen copy during a render only when no chunk of those shots has started. Replace the file in one move and compare both folders afterwards.
