@@ -7,3 +7,4 @@ src/align.json
 src/events.json
 *.log
 __pycache__/
+frozen/
