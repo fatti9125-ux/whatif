@@ -1,0 +1,6 @@
+// node tools/render.mjs <out.mp4> <width> <crf> <f0> <f1>   draws frames f0..f1-1 and pipes them to ffmpeg
+import {createCanvas, img} from '../src/engine.mjs'; import {IM} from '../src/kit.mjs'; import {SHOTS, shotAt, frame, T0} from '../src/film.mjs'; import {spawn} from 'child_process'; import {once} from 'events';
+const [, , out, w, crf, a, b] = process.argv, W = +w, H = W * 9 / 16, c = createCanvas(W, H), x = c.getContext('2d');
+const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', '30', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', W > 2000 ? 'faster' : 'veryfast', '-crf', crf, '-g', '60', '-threads', '2', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], {stdio: ['pipe', 'inherit', 'inherit']});
+let last = -1; for (let f = +a; f < +b; f++) { const T = T0 + f / 30, i = shotAt(T); if (i !== last) { for (const k of Object.keys(IM)) if (!SHOTS[i].bg.includes(k)) delete IM[k]; for (const k of SHOTS[i].bg) IM[k] = await img(k); last = i; } x.reset?.(); x.setTransform(W / 1920, 0, 0, W / 1920, 0, 0); frame(x, T); if (!ff.stdin.write(Buffer.from(c.data()))) await once(ff.stdin, 'drain'); }
+ff.stdin.end(); await once(ff, 'close'); process.exit(0);

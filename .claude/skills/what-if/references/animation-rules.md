@@ -100,3 +100,11 @@ When a sheet has a strong full-body pose, trace it as one drawing and bend it a 
 - If a traced head looks ragged, redraw it as one clean vector shape.
 - Give a pose over time as keyframes (`[[time, pose, blend]]`). Blend a hand on and off a target with a weight.
 - Pouring something brown or white: draw a labelled jug and a visible source, or it can look crude when paused.
+
+## As clean as the sheet
+"Cutting the characters doesn't look nice and clean" was the verdict on traced heads with ragged rims.
+- Trace only what is hard to draw (hair, hats, horns, lace). Draw the face outline, lids, eyes and mouth live as smooth curves over the trace.
+- Put the sheet pose and the rig side by side in one picture and compare widths: shoulders, waist, legs, sleeve length, shoes, pockets, pattern size and colour. Do this before the scenes and again before the 4K render. Bodies drawn wider than the sheet look like a different person.
+- Animals get separate moving parts (neck, jaw, each leg, tail, wings, beak), never one sliding picture. An eye partly behind a snout is clipped by the snout's outline.
+- A bulging eye keeps its ball when it blinks: the lid colour fills the whole ball. Without that the far eye turns into a white blob.
+- A paper or cup passed between two people: both hands hold it for a moment before one lets go.

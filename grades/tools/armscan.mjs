@@ -1,0 +1,5 @@
+import {createCanvas,img} from '../src/engine.mjs'; import {IM} from '../src/kit.mjs'; import {SHOTS,shotAt,frame,T0} from '../src/film.mjs';
+const [,,a,b]=process.argv,c=createCanvas(64,36),x=c.getContext('2d'); let cur=[],pr=[],ps=-1,F0=Math.round((+a-T0)*30),F1=Math.round((+b-T0)*30),last={};
+globalThis.__A=(d,i,lay,src,s,e,w,A)=>{if(!lay&&!src)cur.push([d.body||'',i,(e[0]-s[0])/A,(e[1]-s[1])/A,(w[0]-s[0])/A,(w[1]-s[1])/A])};
+for(let f=F0;f<F1;f++){const T=T0+f/30,k=shotAt(T);if(k!==ps)for(const n of SHOTS[k].bg)IM[n]||=await img(n);cur=[];x.reset?.();x.setTransform(1/30,0,0,1/30,0,0);frame(x,T);if(k===ps&&cur.length===pr.length)cur.forEach((q,j)=>{const p=pr[j];if(p[0]!==q[0])return;const de=Math.hypot(q[2]-p[2],q[3]-p[3]),dw=Math.hypot(q[4]-p[4],q[5]-p[5]);if((de>.17&&de>dw*1.15)||dw>.42){const key=k+q[0]+q[1];if(!last[key]||T-last[key]>.3)console.log(T.toFixed(2),'shot',k,q[0],q[1]?'R':'L','elbow',de.toFixed(2),'wrist',dw.toFixed(2));last[key]=T;}});pr=cur;ps=k;}
+process.exit(0);

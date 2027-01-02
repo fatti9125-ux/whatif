@@ -7,3 +7,4 @@
 - Take effect times from the animation's own event list, not by ear.
 
 - Effects 14 dB under the voice during speech are heard; 19 dB under are lost. Where the narrator announces silence, keep music and effects out, but the narrator's own words remain.
+- If the narrator reads a stage direction aloud ("long silence", "pause"), mute those words, keep the gap, and tell the owner which ones were muted.
