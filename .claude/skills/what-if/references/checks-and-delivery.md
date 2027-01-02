@@ -16,7 +16,7 @@ Before the long render, look at real frames (strips of 6-10 frames through every
 
 Render in short chunks that can resume, 4K (3840x2160), 30 fps, H.264 yuv420p, AAC. Then on the finished file: length, size, full decode, unintended black or frozen runs, one-frame jumps, loudness and peak, sync of a few words at the start, middle and end.
 
-Deliver **one** file. The chat send limit is about 400 MB; compress in two passes if needed and offer the bigger master. Say honestly what was not checked (for example, sound that was measured but not heard).
+Deliver **one** file. The chat send limit is about 400 MB; compress in two passes if needed and offer the bigger master. Measure the peak on the finished file, not on the mix: the sound compression once added a 0 dB spike to a mix that peaked at -1.8 dB; a limiter at -2 dB and re-encoding only the sound (picture copied) cured it. Say honestly what was not checked (for example, sound that was measured but not heard).
 
 The owner's art, voice and scripts stay out of public repositories; only code goes in.
 
