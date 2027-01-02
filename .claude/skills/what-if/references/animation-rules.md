@@ -108,3 +108,14 @@ When a sheet has a strong full-body pose, trace it as one drawing and bend it a 
 - Animals get separate moving parts (neck, jaw, each leg, tail, wings, beak), never one sliding picture. An eye partly behind a snout is clipped by the snout's outline.
 - A bulging eye keeps its ball when it blinks: the lid colour fills the whole ball. Without that the far eye turns into a white blob.
 - A paper or cup passed between two people: both hands hold it for a moment before one lets go.
+
+## Lessons from the 15-minute bad-grade film
+- A seated figure is never the standing figure with its feet lowered: it still reads as standing. Clip the body at the hips, lay the coat or skirt out on the seat, and draw two short hanging legs over the edge.
+- Things that circle a giant (pens, papers) must dip below the chin when they pass in front. Otherwise one of them lands across the eyes in every still.
+- A held sheet starts in the raised `hold` pose at the cut. Raising it from a resting arm drags the paper across the body.
+- A switch from one pose name to another inside a shot needs a keyframe (`[[0,'rest'],[t,'mouth']]`); a plain `T < t ? a : b` makes the arm jump.
+- Never mirror a character that wears letters or numbers (A+, F, a grade gown). Turn the eyes instead.
+- Fading clouds: change their colour, not their opacity. Transparent overlapping circles show every circle.
+- When the ground slides down, put sky behind it, or a black strip opens at the top.
+- Glow goes behind the body with a small touch over the hands. A big glow on top washes the clothes out.
+- A page with a secret: reveal it by moving the camera or lifting something off it, not by letting the words appear.

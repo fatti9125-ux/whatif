@@ -26,9 +26,20 @@ export const tagA = (c, s, x, y, X, Y, T, t0, z = 84) => { const q = spring(T, t
 /* ---- this film */
 import * as Q from './q.mjs'; import {CAST} from './rig.mjs';
 /** Tiko holds something heavy over his head. obj is drawn with its underside at 0,0 */
-export const carry = (c, T, x, y, h, obj, o = {}) => { const s = h / CAST.tiko.h, b = o.b ? o.b(T) : sin(T * 2.6) * 5 * s, w = o.w || 124, Y = y - (CAST.tiko.gy - (o.at || 66)) * s + b; k.who(c, 'tiko', x, y, h, T, {L: 'lift', R: 'lift', toL: [x - w * s, Y + 10 * s], toR: o.one ? undefined : [x + w * s, Y + 10 * s], noauto: 1, ...o}); c.save(); c.translate(x + (o.dx || 0), Y); c.rotate((o.tilt ? o.tilt(T) : sin(T * 1.7) * 1.2) * D); obj(c, T, s); c.restore(); };
+export const carry = (c, T, x, y, h, obj, o = {}) => { const s = h / CAST.tiko.h, b = o.b ? o.b(T) : sin(T * 2.6) * 5 * s, w = o.w || 124, Y = y - (CAST.tiko.gy - (o.at || 66)) * s + b; k.who(c, o.n || 'tiko', x, y, h, T, {L: 'lift', R: 'lift', toL: [x - w * s, Y + 10 * s], toR: o.one ? undefined : [x + w * s, Y + 10 * s], noauto: 1, ...o}); c.save(); c.translate(x + (o.dx || 0), Y); c.rotate((o.tilt ? o.tilt(T) : sin(T * 1.7) * 1.2) * D); obj(c, T, s); c.restore(); };
 /** a drawing that draws itself: list of polylines, u 0..1 */
 export const doodle = (c, L, u, w = 12, col = '#28324a') => { let n = L.reduce((a, l) => a + l.length - 1, 0) * cl(u); for (const l of L) { if (n <= 0) return; const q = l.slice(0, 1); for (let i = 1; i < l.length && n > 0; i++, n--) { const e = Math.min(1, n); q.push([lerp(l[i - 1][0], l[i][0], e), lerp(l[i - 1][1], l[i][1], e)]); } if (q.length > 1) line(c, q, w, col); } };
 export const circ = (x, y, r, n = 14, a0 = -1.5, k = 1, ry = r) => Array.from({length: n + 1}, (_, i) => [x + cos(a0 + i / n * PI2 * k) * r, y + sin(a0 + i / n * PI2 * k) * ry]);
 /** a soft cloud of thought with something in it */
 export const think = (c, x, y, r, T, t0, fn, fx, fy, o = {}) => { const q = spring(T, t0, 2.6, 9) * (o.out ? 1 - ease(T, o.out, o.out + .15) : 1); if (T < t0 || q < .02) return; for (let i = 0; i < 3; i++) { const u = (i + .6) / 3.4; ell(c, lerp(fx, x, u), lerp(fy, y, u) + sin(T * 3 + i) * 4, (14 + i * 9) * q, (12 + i * 8) * q, '#fff', 0, 7); } at0(c, x, y, 0, q, () => { const S = [[-.72, .1, .42], [-.4, -.32, .46], [.1, -.44, .5], [.56, -.22, .46], [.74, .16, .4], [.36, .4, .44], [-.2, .44, .46]]; for (const [a, b, d] of S) ell(c, a * r * 1.25, b * r, d * r, d * r * .92, '#fff', 0, 15); for (const [a, b, d] of S) ell(c, a * r * 1.25, b * r, d * r, d * r * .92, '#fff'); ell(c, 0, 0, r * .9, r * .6, '#fff'); fn(c, T); }); };
+/** the point `loc` of a figure put at X,Y on the screen: for close-ups of a badge, a pocket, a hand */
+export const pin = (n, lx, ly, X, Y, q, o) => { const d = CAST[n]; return [n, X - (lx - d.cx) * q * (o?.f < 0 ? -1 : 1), Y + (d.gy - ly) * q, d.h * q, {air: 1, ...o}]; };
+/** a television with a picture in it, 0,0 = middle of the screen, screen 620 x 400 */
+export const telly = (c, x, y, q, fn) => { c.save(); c.translate(x, y); c.scale(q, q); rr(c, -350, -240, 700, 480, 30, '#2c2a44', 11); const p = new k.Path2D(); p.roundRect(-310, -200, 620, 400, 16); c.save(); c.clip(p); fn(c); c.restore(); fill(c, p, null, 8); rr(c, -120, 240, 240, 26, 8, '#1c1a34', 7); c.restore(); };
+/** a picture 1920 x 1080 shrunk into a window w wide, middle at 0,0 */
+export const inset = (c, w, fn) => { c.save(); c.scale(w / 1920, w / 1920); c.translate(-960, -540); fn(c); c.restore(); };
+/** a phone screen, filling the frame: fn draws in a 1000-wide column round x = 960 */
+export const phoneS = (c, T, a, b, fn) => { rays(c, a, b, T); rr(c, 420, -60, 1080, 1260, 90, '#1c1a34', 14); rr(c, 460, -40, 1000, 1240, 60, '#fff', 8); fn(c, T); };
+const rays = k.rays;
+/** an upright stick figure's worth of stolen money */
+export const sack = (c, q = 1) => { c.save(); c.scale(q, q); fill(c, 'M-20 -60 Q-90 -10 -84 60 Q-76 104 0 104 Q76 104 84 60 Q90 -10 20 -60 L36 -92 L-36 -92Z', '#c8a878', 9); line(c, [[-30, -60], [30, -60]], 14); line(c, [[-28, -60], [28, -60]], 7, '#8a5c30'); label(c, '$', 0, 34, 92, INK); c.restore(); };
